@@ -1,0 +1,528 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Yll Fejziu — iOS Engineer · CV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    /* ---------- Design tokens ---------- */
+    :root {
+      --ink:      #0b1220;
+      --ink-2:    #1f2937;
+      --muted:    #475569;
+      --muted-2:  #64748b;
+      --rule:     #e5e7eb;
+      --rule-2:   #cbd5e1;
+      --accent:   #0f766e;          /* teal-700 */
+      --accent-2: #134e4a;          /* teal-900 */
+      --bg:       #ffffff;
+
+      --sans:    -apple-system, BlinkMacSystemFont, "SF Pro Text",   "Helvetica Neue", "Helvetica", "Arial", sans-serif;
+      --display: -apple-system, BlinkMacSystemFont, "SF Pro Display","Helvetica Neue", "Helvetica", "Arial", sans-serif;
+      --mono:    "SF Mono", "Menlo", "Monaco", "Courier New", monospace;
+    }
+
+    /* ---------- Page ---------- */
+    @page {
+      size: A4;
+      margin: 18mm 20mm 18mm 20mm;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 10.75pt;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: var(--accent-2); text-decoration: none; border-bottom: 0.5px solid var(--rule-2); }
+    a:hover { color: var(--accent); }
+
+    /* On-screen container (mimics A4) */
+    .page {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 18mm 20mm 18mm 20mm;
+      background: var(--bg);
+    }
+    @media print {
+      .page { max-width: none; padding: 0; margin: 0; }
+    }
+
+    /* ---------- Header ---------- */
+    header.hero {
+      margin-bottom: 22px;
+    }
+    .name {
+      font-family: var(--display);
+      font-size: 34pt;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1;
+      color: var(--ink);
+      margin: 0;
+    }
+    .role {
+      font-family: var(--display);
+      font-size: 11.5pt;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-top: 8px;
+    }
+    .contact {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--rule);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 22px;
+      font-size: 9.75pt;
+      color: var(--muted);
+    }
+    .contact .item { display: inline-flex; gap: 6px; align-items: baseline; }
+    .contact .label {
+      color: var(--muted-2);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 8.25pt;
+    }
+    .contact a { color: var(--ink-2); border-bottom-color: transparent; }
+    .contact a:hover { border-bottom-color: var(--rule-2); }
+
+    /* ---------- Sections ---------- */
+    section { margin-top: 22px; break-inside: avoid; }
+    section:first-of-type { margin-top: 0; }
+
+    h2 {
+      font-family: var(--display);
+      font-size: 9.25pt;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin: 0 0 10px 0;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--ink);
+      font-weight: 700;
+    }
+
+    h3 {
+      font-family: var(--display);
+      font-size: 12pt;
+      font-weight: 600;
+      color: var(--ink);
+      margin: 0;
+      letter-spacing: -0.005em;
+    }
+
+    p { margin: 0 0 10px 0; }
+    p:last-child { margin-bottom: 0; }
+
+    code, .mono { font-family: var(--mono); font-size: 9.25pt; color: var(--ink); }
+
+    /* ---------- About ---------- */
+    .about p {
+      color: var(--ink-2);
+      max-width: 64em;
+    }
+
+    /* ---------- Highlights ---------- */
+    .highlights ol {
+      list-style: none;
+      counter-reset: hl;
+      padding: 0;
+      margin: 0;
+    }
+    .highlights li {
+      counter-increment: hl;
+      position: relative;
+      padding-left: 34px;
+      margin-bottom: 12px;
+      color: var(--ink-2);
+    }
+    .highlights li:last-child { margin-bottom: 0; }
+    .highlights li::before {
+      content: counter(hl, decimal-leading-zero);
+      position: absolute;
+      left: 0;
+      top: 0.05em;
+      font-family: var(--mono);
+      font-size: 9pt;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    .highlights li strong { color: var(--ink); }
+
+    /* ---------- Experience ---------- */
+    .job {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 16px;
+      align-items: baseline;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--rule);
+      break-inside: avoid;
+    }
+    .job:last-child { border-bottom: 0; }
+    .job .title { font-weight: 600; color: var(--ink); font-size: 11pt; }
+    .job .company { color: var(--muted); margin-top: 2px; }
+    .job .dates {
+      font-family: var(--mono);
+      font-size: 8.75pt;
+      color: var(--muted);
+      white-space: nowrap;
+      letter-spacing: 0.02em;
+    }
+
+    /* ---------- Projects ---------- */
+    .projects {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .project {
+      break-inside: avoid;
+      padding-left: 14px;
+      border-left: 2px solid var(--rule);
+    }
+    .project:hover { border-left-color: var(--accent); }
+    .project .top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 10px;
+      margin-bottom: 2px;
+    }
+    .project .where { color: var(--muted); font-size: 10pt; }
+    .project .url {
+      font-family: var(--mono);
+      font-size: 8.75pt;
+      color: var(--muted);
+      margin-left: auto;
+    }
+    .project .tagline {
+      font-style: italic;
+      color: var(--muted);
+      margin: 0 0 6px 0;
+      font-size: 10.25pt;
+      max-width: 60em;
+    }
+    .project ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .project li {
+      position: relative;
+      padding-left: 16px;
+      margin-bottom: 4px;
+      color: var(--ink-2);
+    }
+    .project li:last-child { margin-bottom: 0; }
+    .project li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.6em;
+      width: 6px;
+      height: 1.5px;
+      background: var(--accent);
+    }
+
+    /* ---------- Skills (definition-list style, full-width rows) ---------- */
+    .skills dl {
+      margin: 0;
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 10px 22px;
+      align-items: baseline;
+    }
+    .skills dt {
+      font-family: var(--display);
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted-2);
+    }
+    .skills dd {
+      margin: 0;
+      color: var(--ink-2);
+    }
+    .skills dd strong { color: var(--ink); font-weight: 600; }
+
+    /* ---------- Education ---------- */
+    .edu .item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 4px 16px;
+      align-items: baseline;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--rule);
+    }
+    .edu .item:last-child { border-bottom: 0; }
+    .edu .school { font-weight: 600; color: var(--ink); }
+    .edu .where  { color: var(--muted); font-size: 10pt; margin-top: 2px; }
+    .edu .dates  { font-family: var(--mono); font-size: 8.75pt; color: var(--muted); white-space: nowrap; }
+
+    /* ---------- Print fine-tuning ---------- */
+    @media print {
+      .page { box-shadow: none; }
+      a { color: var(--ink-2); border-bottom: 0; }
+      .project, .job, section, .edu .item, .highlights li { page-break-inside: avoid; }
+      h2 { page-break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header class="hero">
+      <h1 class="name">Yll Fejziu</h1>
+      <div class="role">iOS Engineer</div>
+      <div class="contact">
+        <span class="item"><span class="label">Email</span><a href="mailto:yllfejziu@gmail.com">yllfejziu@gmail.com</a></span>
+        <span class="item"><span class="label">LinkedIn</span><a href="https://www.linkedin.com/in/yll-fejziu-22115a17b/">linkedin.com/in/yll-fejziu</a></span>
+        <span class="item"><span class="label">GitHub</span><a href="https://github.com/yllfejziu">github.com/yllfejziu</a></span>
+      </div>
+    </header>
+
+    <!-- ============== About ============== -->
+    <section class="about">
+      <h2>About</h2>
+      <p>Mobile engineer with nearly 8 years of professional experience and a long-standing focus on iOS. I design and ship native applications end-to-end &mdash; from architecture and BLE/hardware integration to networking, persistence, distribution and App Store releases.</p>
+      <p>Strong in Swift, SwiftUI and UIKit, with hands-on experience in Kotlin Multiplatform Mobile (KMM) interop, Swift Package&ndash;based modular architectures, and shipping reusable iOS SDKs. Comfortable across MVVM, MVVM-C, Clean Swift (VIP) and Coordinator patterns. Production work spans digital banking, fitness wearables, social, AR education, video streaming and medical AI.</p>
+    </section>
+
+    <!-- ============== Selected highlights ============== -->
+    <section class="highlights">
+      <h2>Selected highlights</h2>
+      <ol>
+        <li>Built the iOS BLE bridge for <strong>Leep</strong>, a Kotlin Multiplatform fitness-ring app, implementing the X6 GATT command/response protocol with multi-packet reassembly, an async command queue and a full-sync recovery mechanism &mdash; interoperating with shared Kotlin services for sync, persistence and health-metric calculation.</li>
+        <li>Authored modules of the open-source <strong>Bunny.net Stream iOS SDK</strong> shipped as Swift Package products, including an <code>AVPlayer</code> subclass with FairPlay DRM via <code>AVAssetResourceLoaderDelegate</code>, Google IMA ads, HLS quality switching, captions and a heatmap-enabled SwiftUI player UI.</li>
+        <li>Contributed as an iOS Developer to <strong>Jefa</strong>, a pioneering digital bank for women in Latin America. Helped deliver a seamless, secure iOS banking experience; Jefa was featured among the top startups on TechCrunch.</li>
+      </ol>
+    </section>
+
+    <!-- ============== Experience ============== -->
+    <section>
+      <h2>Experience</h2>
+
+      <div class="job">
+        <div>
+          <div class="title">iOS Engineer</div>
+          <div class="company">Povio</div>
+        </div>
+        <div class="dates">Aug 2021 — Present</div>
+      </div>
+
+      <div class="job">
+        <div>
+          <div class="title">iOS Developer</div>
+          <div class="company">Frakton (part of Kin + Carta)</div>
+        </div>
+        <div class="dates">Nov 2019 — Aug 2021</div>
+      </div>
+
+      <div class="job">
+        <div>
+          <div class="title">Software Developer</div>
+          <div class="company">Cacttus Business Solutions</div>
+        </div>
+        <div class="dates">Jul 2018 — Nov 2019</div>
+      </div>
+    </section>
+
+    <!-- ============== Selected projects ============== -->
+    <section class="projects-section">
+      <h2>Selected projects</h2>
+      <div class="projects">
+
+        <article class="project">
+          <div class="top">
+            <h3>Leep</h3>
+            <span class="where">· Povio</span>
+          </div>
+          <p class="tagline">KMM fitness-ring companion for iOS &amp; Android with native BLE.</p>
+          <ul>
+            <li>Health-tracking app for a smart ring measuring sleep, steps, HR, HRV, SpO<sub>2</sub>, temperature and activity, with cloud backup and restore.</li>
+            <li>Stack: iOS 17+, SwiftUI/UIKit, PovioMVVM scenes, local Swift Packages (AtlasUI, Auth, Domain, Networking, PushNotification, Utils, OpenAPIClient), Kotlin Multiplatform <code>Shared.framework</code> (Ktor, Room, KVault, KSP).</li>
+            <li>Owned the CoreBluetooth ring connectivity and data pipeline: <code>CBCentralManager</code> scan/connect, <strong>X6 GATT command protocol</strong> with async command queue, multi-packet reassembly, timeouts, and a full-sync recovery mechanism.</li>
+            <li>Bridged BLE telemetry into the shared Kotlin layer (<code>DataCollectionService</code>, cloud sync); built onboarding, ring-pairing, tab-based home/activity/sleep/settings, local notifications and Fastlane-based TestFlight deployment.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>Bunny Stream iOS SDK</h3>
+            <span class="where">· Bunny.net (Povio)</span>
+            <span class="url">bunny.net</span>
+          </div>
+          <p class="tagline">Open-source Swift Package suite for Bunny Stream: REST API, TUS uploads, AVPlayer-based player with FairPlay and ads, plus camera→upload.</p>
+          <ul>
+            <li>SPM repo shipping four library products: <code>BunnyStreamAPI</code>, <code>BunnyStreamUploader</code>, <code>BunnyStreamPlayer</code>, <code>BunnyStreamCameraUpload</code>, with an Example App and tests.</li>
+            <li>API layer generated via Apple's <strong>Swift OpenAPI Generator</strong> with URLSession transport; uploader uses <strong>TUSKit</strong> for resumable uploads; camera/live path uses <strong>HaishinKit</strong>.</li>
+            <li>Player: <code>AVPlayer</code> subclass with SwiftUI chrome, <strong>Apple FairPlay</strong> DRM via <code>AVAssetResourceLoaderDelegate</code>, <strong>Google IMA</strong> for VAST ads, HLS playlist switching, captions (SwiftSubtitles), AirPlay, playback speed, chapters/moments and a timeline heatmap rendered from API data.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>Capybara</h3>
+            <span class="where">· Princeton HCI</span>
+          </div>
+          <p class="tagline">Educational iOS AR app teaching Scratch-style block programming through a 3D character in the real world.</p>
+          <ul>
+            <li>Princeton HCI research project; Scratch-inspired visual coding with event-driven programs (touch, zones, <strong>YOLOv8</strong> object recognition) and <strong>GenAI</strong>-assisted character/accessory generation.</li>
+            <li>iOS: UIKit + SwiftUI, <strong>ARKit / RealityKit</strong>, Vision, RxSwift for state, Swinject DI, async/await, animation rigging via Pinocchio.</li>
+            <li>Companion backend: <strong>Supabase</strong> &mdash; PostgreSQL with RLS migrations, Edge Functions in Deno/TypeScript for clubs/codes/QR flows, Storage buckets for GenAI assets.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>Tushy</h3>
+            <span class="where">· Povio</span>
+            <span class="url">hellotushy.com</span>
+          </div>
+          <p class="tagline">iOS digestive-health companion for the Tushy brand: cloud-backed entry journaling, AI image analysis, insights and subscriptions.</p>
+          <ul>
+            <li>Modified MVVM with <strong>PovioMVVM</strong> scene templates (ViewModel/Router/Interactor) and a <code>FlowController</code> driving splash → welcome vs tab bar; SwiftUI feature screens embedded in <code>BaseNavigationController</code>.</li>
+            <li>Multi-environment (Dev / Sta / QA / Prod / AppStore), OpenAPI-generated <code>TushyAPI</code>, <strong>Auth0</strong> + PovioKitAuth for Apple/Google sign-in, <strong>RevenueCat</strong> subscriptions, Firebase Messaging, Lingua strings, Sentry monitoring.</li>
+            <li>Built features around Bristol-scale entries, hydration / urine-color guidance, charts, recommendations, profile / membership, camera-based AI entries and data export.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>Undefeatd</h3>
+            <span class="where">· Povio</span>
+          </div>
+          <p class="tagline">Social and competitive iOS app for athletes with feeds, short-form video Moments, contest voting and gamified profiles.</p>
+          <ul>
+            <li><strong>Clean Swift (VIP)</strong> scenes with hybrid UIKit + SwiftUI (<code>UIHostingController</code>) and a <code>FlowController</code> orchestrating splash → auth/onboarding → tab bar.</li>
+            <li>Custom REST backend with Alamofire; <strong>AWS Amplify (Cognito)</strong> auth, <strong>OneSignal</strong> push with user tags, <strong>Branch</strong> deep links/referrals, Sentry, Kingfisher, VideoPlayer/GSPlayer, PovioKit.</li>
+            <li>Features: Following / Community feeds with pagination, posts (likes, pin, report, block), athlete-only Moments creation, contests with leaderboards / voting, Starting Lineup, Clutch Coins, Google/Facebook sign-in, presigned-URL media uploads.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>MediSearch</h3>
+            <span class="url">medisearch.io</span>
+          </div>
+          <p class="tagline">Native SwiftUI shell for the MediSearch medical-AI PWA, with deep web ↔ native bridges for IAP, auth, push and analytics.</p>
+          <ul>
+            <li>SwiftUI <code>WindowGroup</code> hosting a <code>WKWebView</code> with <code>WKScriptMessageHandler</code>s exposing <strong>StoreKit IAP</strong>, subscription restore, Apple/JWT auth, haptics, ATT, app review and keyboard hooks.</li>
+            <li>Push via <strong>Firebase Messaging</strong> plus a <code>UNNotificationServiceExtension</code> for rich notifications with images; deep links via <strong>Branch</strong>.</li>
+            <li>SPM stack: Firebase (core/messaging/analytics), Sentry, Branch, Facebook SDK, Google Sign-In / AppAuth, Google Ads on-device conversion, TikTok Business SDK; custom <code>URLProtocol</code> and request-header injection on web loads.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>Jefa</h3>
+            <span class="where">· Frakton</span>
+          </div>
+          <p class="tagline">Digital banking app for women in Latin America &mdash; featured among top startups on TechCrunch.</p>
+          <ul>
+            <li>Contributed to delivering a seamless, secure iOS banking experience as part of the founding iOS team.</li>
+          </ul>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>Broadvoice b-hive mobile</h3>
+            <span class="where">· Frakton</span>
+          </div>
+          <p class="tagline">Enterprise UCaaS / VoIP iOS client for the Broadvoice b-hive platform.</p>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>Sarama</h3>
+          </div>
+          <p class="tagline">iOS app built with SwiftUI, UIKit, CoreML, SoundAnalysis, Vision, AVFoundation, Combine and Speech.</p>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>nChain secp256k1</h3>
+          </div>
+          <p class="tagline">Cryptography integration project using Swift, Objective-C, React Native, CocoaPods, Keychain and the K1 / secp256k1 stack.</p>
+        </article>
+
+        <article class="project">
+          <div class="top">
+            <h3>Illcon</h3>
+          </div>
+          <p class="tagline">Native iOS application delivery.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ============== Skills ============== -->
+    <section class="skills">
+      <h2>Skills</h2>
+      <dl>
+        <dt>Programming</dt>
+        <dd>Swift, Objective-C, Kotlin (KMP), TypeScript, JavaScript, SQL</dd>
+
+        <dt>Paradigms</dt>
+        <dd>OOP, Protocol-Oriented Programming, Reactive (Combine, RxSwift), Functional, MVVM, MVVM-C, Clean Swift (VIP), Coordinator pattern</dd>
+
+        <dt>Apple frameworks</dt>
+        <dd>SwiftUI, UIKit, Combine, Swift Concurrency (async/await, actors), Foundation, Core Data, Core Animation, Core Location, AVFoundation, AVKit, ARKit, RealityKit, Vision, CoreML, SoundAnalysis, Speech, MapKit, CoreBluetooth, WebKit, StoreKit, UserNotifications, MessageUI, XCTest, Swift Testing</dd>
+
+        <dt>Libraries &amp; SDKs</dt>
+        <dd>Alamofire, Kingfisher, SDWebImage, SwiftyJSON, Realm, ObjectMapper / AlamofireObjectMapper, IQKeyboardManager, SnapKit, NVActivityIndicatorView, RxSwift, Swinject, PovioKit (PovioKitAuth, PovioMVVM, PovioMacro), Lottie, KeychainAccess / SimpleKeychain, KVault, Reachability, Sentry, Branch, OneSignal, RevenueCat, Firebase (Analytics, Messaging, Crashlytics), Google Sign-In, Google Maps SDK, Google IMA, Stripe SDK, Facebook iOS SDK, AWS Amplify (Cognito), Auth0, Supabase Swift, OpenAPI Generator (Swift), TUSKit, HaishinKit, GSPlayer, swiftui-introspect, PopupView, Disk, Apple FairPlay (<code>AVAssetResourceLoaderDelegate</code>)</dd>
+
+        <dt>Tools</dt>
+        <dd>Xcode, Swift Package Manager, CocoaPods, Carthage, Git, GitHub, GitLab, Bitbucket, JIRA, Trello, Slack, Postman, Charles Proxy, Instruments, Fastlane, Jenkins, GitHub Actions, Xcode Cloud, TestFlight, App Store Connect, Firebase Console, Sentry, SwiftLint, Sourcery, KSP, Supabase CLI, Figma, Adobe XD</dd>
+
+        <dt>Platforms</dt>
+        <dd>iOS, iPadOS, macOS, watchOS</dd>
+
+        <dt>Other</dt>
+        <dd>BLE / CoreBluetooth integration with custom GATT protocols; KMM interop; SDK design and distribution via SPM; OpenAPI-driven networking; AR development (ARKit + RealityKit + Vision); WKWebView ↔ native bridges; subscriptions / IAP and RevenueCat; push notifications (APNs, FCM, OneSignal); deep linking (Branch, Universal Links); CI/CD with Fastlane; App Store deployment; Performance profiling with Instruments; Modular architecture with local Swift Packages</dd>
+      </dl>
+    </section>
+
+    <!-- ============== Languages ============== -->
+    <section>
+      <h2>Languages</h2>
+      <p><strong>Albanian</strong> &mdash; native &nbsp;·&nbsp; <strong>English</strong> &mdash; proficient (C2)</p>
+    </section>
+
+    <!-- ============== Education ============== -->
+    <section class="edu">
+      <h2>Education</h2>
+      <div class="item">
+        <div>
+          <div class="school">Riinvest College</div>
+          <div class="where">Prishtina, Kosovo</div>
+        </div>
+        <div class="dates">Sep 2019 — Sep 2022</div>
+      </div>
+      <div class="item">
+        <div>
+          <div class="school">Cacttus Education</div>
+          <div class="where">Prishtina, Kosovo</div>
+        </div>
+        <div class="dates">Sep 2017 — Jun 2019</div>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
